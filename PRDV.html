@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prendre rendez-vous</title>
+<link rel="stylesheet" href="sp.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html">Accueil</a>
+  <a href="serv.html">Nos Services</a>
+  <a href="PRDV.html">Prendre rendez-vous</a>
+  <a href="RDV.html">Rendez-vous</a>
+  <a href="PRO.html">A propos</a>
+  <a href="cont.html">Contact</a>
+</header>
+
+<main>
+  <h1>Prendre rendez-vous</h1>
+  <h2>Enregistrer vos informations</h2>
+
+  <input type="text" id="nom" placeholder="nom"><br> <br>
+  <input type="text" id="service" placeholder="Service"><br><br>
+  <input type="date" id="date"><br><br>
+  <input type="time" id="heure"><br><br>
+  <input type="text" id="commentaire" placeholder="facultative"><br><br>
+  <button type="button" onclick="ajouter()">Ajouter</button>
+  <br>
+  <button type="button" onclick="prendreRendezVous()">Prendre rendez-vous</button>
+</main>
+
+<script>
+function ajouter() {
+  let nom = document.getElementById("nom").value;
+  let service = document.getElementById("service").value;
+  let date = document.getElementById("date").value;
+  let heure = document.getElementById("heure").value;
+  let commentaire = document.getElementById("commentaire").value;
+
+  if (nom == "" || service == "" || date == "" || heure == "") {
+    alert("Remplis le nom, le service, la date et l'heure");
+    return;
+  }
+
+  let rendezVous = JSON.parse(localStorage.getItem("rendezVous")) || [];
+  rendezVous.push({
+    nom: nom,
+    service: service,
+    date: date,
+    heure: heure,
+    commentaire: commentaire
+  });
+  localStorage.setItem("rendezVous", JSON.stringify(rendezVous));
+
+  alert("Rendez-vous ajouté !");
+}
+
+function prendreRendezVous() {
+  let nom = document.getElementById("nom").value;
+  let service = document.getElementById("service").value;
+  let date = document.getElementById("date").value;
+  let heure = document.getElementById("heure").value;
+
+  if (nom == "" || service == "" || date == "" || heure == "") {
+    alert("Remplis le nom, le service, la date et l'heure");
+    return;
+  }
+
+  let message = "Bonjour, je suis " + nom + ". Je veux " + service + " le " + date + " à " + heure;
+  let numero = "22954993829";
+  window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(message));
+}
+</script>
+<footer>
+  <p>&copy; 2026 Gloria - Tous droits réservés</p>
+</footer>
+</body>
+</html>

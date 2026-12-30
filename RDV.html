@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendez-vous</title>
+<link rel="stylesheet" href="sp.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html">Accueil</a>
+  <a href="serv.html">Nos Services</a>
+  <a href="PRDV.html">Prendre rendez-vous</a>
+  <a href="RDV.html">Rendez-vous</a>
+  <a href="PRO.html">A propos</a>
+  <a href="cont.html">Contact</a>
+</header>
+
+<main>
+  <h1>Rendez-vous</h1>
+  <h2>Liste des rendez-vous</h2>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Services</th>
+        <th>Date</th>
+        <th>Heure</th>
+        <th>Commentaire</th>
+        <th>Option 1</th>
+        <th>Option 2</th>
+      </tr>
+    </thead>
+    <tbody id="corps"></tbody>
+  </table>
+
+  <br>
+  
+</main>
+
+<script>
+let rendezVous = JSON.parse(localStorage.getItem("rendezVous")) || [];
+let corps = document.getElementById("corps");
+
+rendezVous.forEach(function(rdv, index) {
+  corps.innerHTML += "<tr>" +
+    "<td>" + rdv.nom + "</td>" +
+    "<td>" + rdv.service + "</td>" +
+    "<td>" + rdv.date + "</td>" +
+    "<td>" + rdv.heure + "</td>" +
+    "<td>" + (rdv.commentaire || "") + "</td>" +
+    "<td><buton onclick='modifier(" + index + ")'>Modifier</button></td> " +
+    "<td><button onclick='supprimer(" + index + ")'>Supprimer</button></td>" +
+  "</tr>";
+});
+function modifier(index) {
+  let rdv = rendezVous[index];
+
+  let nom = prompt("Nom :", rdv.nom);
+  if (nom == null) return;
+
+  let service = prompt("Service :", rdv.service);
+  if (service == null) return;
+
+  let date = prompt("Date (exemple 2027-01-10) :", rdv.date);
+  if (date == null) return;
+
+  let heure = prompt("Heure (exemple 15:00) :", rdv.heure);
+  if (heure == null) return;
+
+  let commentaire = prompt("Commentaire :", rdv.commentaire || "");
+  if (commentaire == null) return;
+
+  rendezVous[index] = {
+    nom: nom,
+    service: service,
+    date: date,
+    heure: heure,
+    commentaire: commentaire
+  };
+    localStorage.setItem("rendezVous", JSON.stringify(rendezVous));
+  location.reload();
+}
+function supprimer(index) {
+  rendezVous.splice(index, 1);
+  localStorage.setItem("rendezVous", JSON.stringify(rendezVous));
+  location.reload();
+}
+</script>
+<footer>
+  <p>&copy; 2026 Gloria - Tous droits réservés</p>
+</footer>
+</body>
+</html>

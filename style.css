@@ -1,0 +1,162 @@
+h1 {
+    font-family: Arial, Helvetica, ;
+}
+body {
+    font-size: 30px;
+}
+#JK {
+    color: rgb(212, 14, 113);
+}
+h2 {
+   font-family: Arial, Helvetica, ;
+    color: rgb(226, 131, 182);   
+}
+h6 {
+   font-family: Arial, Helvetica, ;
+   margin: 1%;  
+   margin-left: 8%;
+}
+HO,img{
+    width: 100%;
+}
+#GL {
+    width: 100%;
+}
+button {
+    color: deeppink;
+}
+DE,img {
+    width: 38%;
+    height: 50%;
+    text-align: center;
+    margin-left: 15%;
+}
+DE,p{
+    display: flex;
+}
+#DE {
+    text-align: c;
+}
+QE,img {
+    width: 35px;
+    height: 35px;
+}
+#ZE {
+    display: flex;
+    background-color: rgb(233, 230, 233);
+    justify-content: space-around;
+}
+AZ,img{
+    width: 45%;
+    height: 45%;
+
+} 
+#SE {
+    margin-left: 5%;
+}
+#GL {
+    width: 50%;
+    height: 50%;
+}
+#HO{
+    display: flex;
+    background-color: rgb(192, 171, 182);
+    padding: 0,3%;
+}
+#ME {
+    display: flex;
+    background-color: rgb(139, 184, 184);
+    text-align: center;
+    justify-content: space-around;
+}
+.PO {
+    text-align: left;
+}
+nav {
+    text-align: right;
+    margin-right: 10%;
+    justify-content: space-around;
+}
+.EE {
+    display: flex;
+    justify-content: space-around;
+}
+#RE {
+    display: flex;
+    left: 50%;
+    bottom: 50%;
+    justify-content: center;
+    margin-left: 15%;
+}
+#FG {
+    margin-left: 45%;
+}
+a {
+    text-align: right;
+    justify-content: space-around;
+}
+.icon-card {
+  display: flex;
+    left: 50%;
+    bottom: 50%;
+    justify-content: center;
+    margin-left: -60%;   
+}
+.SE {
+    bottom: 50%;
+    left: 50%;
+    display: flex;
+    justify-content: center;
+    margin-left: 15%;
+}
+.icon-demo {
+    display: flex;
+}
+.container {
+    display: flex;
+}
+section {
+    display: flex;
+}
+footer,image {
+    width: 6%;
+
+}
+#BV {
+margin-left: -10%;
+}
+#FE,img {
+    border-radius: 50%;
+    margin-left: -1,5%;
+}
+h4 {
+    color: rgb(129, 129, 24);
+}
+#QE {
+    width: 70%;
+    background-color: rgb(233, 177, 205);
+}
+#GB {
+    display: flex;
+}
+#PE {
+   background-color: rgb(233, 177, 205);
+   display: flex;
+}
+#AZ {
+
+    height: 100%;
+    display: flex;
+    background-color:rgb(128, 94, 94) ;
+    justify-content: space-around;
+}
+header{
+    padding: 1px;
+    display: flex;
+    justify-content: space-around;
+    background-color: aliceblue;
+    background-image: url(image/télécharger\ \(9\).jpg);
+}
+b {
+    color: rgb(240, 123, 143);
+}
